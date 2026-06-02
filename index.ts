@@ -1,5 +1,5 @@
 import { Temporal } from "@js-temporal/polyfill";
-import { Student } from "./models/student.model";
+import { Student, isStudent, parseStudent } from "./models/student.model";
 
 const student: Student = {
     id: "STU-001",
@@ -7,6 +7,30 @@ const student: Student = {
     enrollmentDate: Temporal.Now.instant(),
 };
 
-student.id = "STU-002"; // This will cause a TypeScript error because 'id' is readonly
-console.log(student.gpa.toFixed(2)); // This will safely access 'gpa' and print it if it exists, otherwise it will print 'undefined'
+function processStudent(raw: unknown){
+    if (isStudent(raw)){
+        const gpaDisplay = raw.gpa?.toFixed(2) ?? "Not Assigned Yet";
+        console.log(`Student ${raw.name} has a GPA of ${gpaDisplay}`);
+    }else{
+        console.log("Invalid student data provided.");
+    }
+}
+
+console.log("EXERCISE 2")
 console.log(student.gpa?.toFixed(2) ?? "Not Assigned Yet")
+console.log("EXERCISE 3")
+processStudent({id: "STU-002", name: "John Doe", gpa: 3.75});
+processStudent(42);
+console.log("EXERCISE 3 PART B")
+console.log(parseStudent({id: "STU-003", name: "Alice Smith"}));
+try{
+    parseStudent({id: 42, name: "Test"});
+} catch (error) {
+    if(error instanceof TypeError){
+        console.error(`Type error while parsing student: ${error.message}`);
+    }
+    
+}
+
+//student.id = "STU-002"; // This will cause a TypeScript error because 'id' is readonly
+//console.log(student.gpa.toFixed(2)); // This will safely access 'gpa' and print it if it exists, otherwise it will print 'undefined'
