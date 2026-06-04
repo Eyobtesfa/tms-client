@@ -117,3 +117,31 @@ const courseListRes: ApiResponse<Course[]> ={
 console.log(
     renderResponse(courseListRes, (courses) => courses.map((c) => c.title).join(", "),),
 );
+
+
+
+//EXERCISE 7:  Temporal Timestamps (Dates, Timezones, Durations)
+//Record the exact time of an enrollment approval and display it in a human-readable format, including timezone information.
+const approvedAt = Temporal.Now.instant();
+console.log(`Approved at (UTC): ${approvedAt}`);
+
+//Display In Local Timezone
+const addisTime = approvedAt.toZonedDateTimeISO("Africa/Addis_Ababa");
+const londonTime = approvedAt.toZonedDateTimeISO("Europe/London");
+console.log(`Approved at (Addis Ababa): ${addisTime.toPlainTime()}`);
+console.log(`Approved at (London): ${londonTime.toPlainTime()}`);
+
+//Course start Date only (date only, no time)
+const courseStart = Temporal.PlainDate.from("2026-09-01");
+const today = Temporal.Now.plainDateISO();
+const daysUntilStart = today.until(courseStart).total({ unit: "day" });
+console.log(`${Math.floor(daysUntilStart)} days until course starts.`);
+
+//Assignment deadline duration
+const deadline = Temporal.PlainDate.from("2026-12-15");
+const remaining = today.until(deadline);
+console.log(
+    `${remaining.total({ unit: "day" })} days until assignment deadline on ${deadline}`,
+)
+
+
