@@ -1,6 +1,7 @@
 import { Temporal } from "@js-temporal/polyfill";
 import { Student, isStudent, parseStudent } from "./models/student.model";
 
+
 const student: Student = {
     id: "STU-001",
     name: "Hana Tadesse",
@@ -34,3 +35,29 @@ try{
 
 //student.id = "STU-002"; // This will cause a TypeScript error because 'id' is readonly
 //console.log(student.gpa.toFixed(2)); // This will safely access 'gpa' and print it if it exists, otherwise it will print 'undefined'
+
+
+// EXERCISE 4:   Assessment Types (Discriminated Unions)
+
+import { AssessmentItem, calculateGrade } from "./models/assessment.model";
+
+const quiz: AssessmentItem = {
+    id: "QZ-001",
+    kind: "Quiz",
+    title: "TypeScript Basics",
+    correctAnswers: 8,
+    totalQuestions: 10,
+};
+
+const lab: AssessmentItem = {
+    id: "LAB-001",
+    kind: "LabAssignment",
+    title: "TypeScript Project",
+    functionalityScore: 85,
+    codeQualityScore: 90,
+};
+
+console.log(`Quiz grade: ${calculateGrade(quiz)}%`);
+console.log(`Lab Assignment grade: ${calculateGrade(lab)}%`);
+
+//quiz.id = "QZ-002"; // This will cause a TypeScript error because 'id' is readonly
