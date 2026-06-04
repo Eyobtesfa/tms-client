@@ -41,7 +41,8 @@ try{
 
 import { AssessmentItem, calculateGrade } from "./models/assessment.model";
 import { describeEnrollment, EnrollmentStatus } from "./models/enrollment.model";
-import { CourseStatus, describeCourse } from "./models/course.model";
+import { Course, CourseStatus, describeCourse } from "./models/course.model";
+import { ApiResponse, renderResponse } from "./models/api-response.model";
 
 const quiz: AssessmentItem = {
     id: "QZ-001",
@@ -82,3 +83,37 @@ const webDev: CourseStatus = {
     startDate: Temporal.PlainDate.from("2024-09-01"),
 };
 console.log(describeCourse(webDev));
+
+//EXERCISE 6: Reusable API Response (Generics)
+
+const studentRes: ApiResponse<Student>= {
+    status:"success",
+    data: {
+        id: "STU-001",
+        name: "Dawit Bekele",
+        enrollmentDate: Temporal.Now.instant(),
+        gpa: 3.4,
+    },
+    fetchedAt: Temporal.Now.instant(),
+}
+
+console.log(
+    renderResponse(studentRes, (s) =>`${s.name} GPA: ${s.gpa?? "N/A"}`),
+);
+
+const courseListRes: ApiResponse<Course[]> ={
+    status: "success",
+    data: [
+        {
+            id: "CRS-101",
+            title: "Web Development",
+            capacity: 30,
+            startDate: Temporal.PlainDate.from("2026-09-01"),
+        },
+    ],
+    fetchedAt: Temporal.Now.instant(),
+}
+
+console.log(
+    renderResponse(courseListRes, (courses) => courses.map((c) => c.title).join(", "),),
+);

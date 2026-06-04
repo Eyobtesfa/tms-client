@@ -4,7 +4,7 @@ export interface Course {
     readonly id: string;
     title: string;
     capacity: number;
-    startDate?: Temporal.Instant;
+    startDate?: Temporal.PlainDate;
 }
 
 //EXERCISE 5 PART B: Course Lifecycle (State Machine Union)
