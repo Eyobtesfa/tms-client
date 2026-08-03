@@ -1,5 +1,6 @@
 import { Routes } from "@angular/router";
 
+
 export const routes: Routes = [
   {
     path: "dashboard",
@@ -9,4 +10,11 @@ export const routes: Routes = [
       ),
   },
   { path: "", redirectTo: "dashboard", pathMatch: "full" },
+  {path: 'courses/:id',
+    loadComponent: () =>
+      import("./features/course-detail/course-detail").then(
+        (m) => m.CourseDetailComponent
+      ),
+  },
+  {path: '**', redirectTo: 'dashboard', pathMatch: 'full' }
 ];
