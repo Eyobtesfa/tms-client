@@ -11,7 +11,7 @@ import {
   selector: "app-enrollment-form",
   standalone: true,
   imports: [ReactiveFormsModule],
-  templateUrl: "./enrollment-form.html",
+  templateUrl: "./enrollment-form.component.html",
 })
 export class EnrollmentFormComponent {
   private fb = inject(FormBuilder);

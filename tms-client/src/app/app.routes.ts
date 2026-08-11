@@ -12,9 +12,14 @@ export const routes: Routes = [
   { path: "", redirectTo: "dashboard", pathMatch: "full" },
   {path: 'courses/:id',
     loadComponent: () =>
-      import("./features/course-detail/course-detail").then(
+      import("./features/course-detail/course-detail.component").then(
         (m) => m.CourseDetailComponent
       ),
   },
+  {
+path: 'enroll',
+loadComponent: () => import('./features/enrollment-form/enrollment-form.component')
+.then(m => m.EnrollmentFormComponent)
+},
   {path: '**', redirectTo: 'dashboard', pathMatch: 'full' }
 ];
