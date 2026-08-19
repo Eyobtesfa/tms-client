@@ -13,6 +13,7 @@ export class CourseService {
   private readonly base = `${environment.apiUrl}/courses`;
 
   getAll(){
+    
     return this.http
         .get<PagedResponse<Course>>(this.base, {
           params: {page: '1', pageSize: '50'}
@@ -23,4 +24,9 @@ export class CourseService {
   getById(id: string): Observable<CourseDetail> {
     return this.http.get<CourseDetail>(`${this.base}/${id}`);
   }
+
+  delete(id: number) {
+  return this.http.delete<void>(`${this.base}/${id}`);
+}
+  
 }
