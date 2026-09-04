@@ -1,32 +1,66 @@
-<div class="dashboard">
-  <h1>Welcome, {{ studentName() }}</h1>
-  <p>Credits Earned: {{ earnedCredits() }}</p>
-  <p>Graduation Status: {{ graduationStatus() }}</p>
-  <button (click)="registerForClass()">
-    Register for a Class (+3 credits)
-  </button>
-</div>
+<div class="shell">
 
-<h2>Course Catalog</h2>
+  <header class="masthead">
+    <span class="masthead-mark">Office of the Registrar</span>
+  </header>
 
-@if (courseResource.isLoading()) {
-<div class="spinner">Fetching courses from the server...</div>
-} @else if (courseResource.error()) {
-<div class="error">
-Could not load courses. Make sure your .NET API is running.
-</div>
-} @else {
-<div class="grid">
-@for (course of courseResource.value()!; track course.id) {
-<tms-course-card [course]="course" (enrollClicked)="handleEnroll($event)" />
-} @empty {
-<p>No courses are available this term.</p>
-}
-</div>
-}
+  <div class="layout">
 
-@if (selectedCourse(); as picked) {
-  <p class="selection-hint" role="status">
-    Last enrollment request: <strong>{{ picked.title }}</strong> ({{ picked.code }})
-  </p>
-}
+    <!-- student panel -->
+    <aside class="id-card">
+      <p class="id-card-eyebrow">Student record</p>
+      <h1>Welcome, {{ studentName() }}</h1>
+
+      <div class="credit-stat">
+        <span class="credit-figure">{{ earnedCredits() }}</span>
+        <span class="credit-label">Credits earned</span>
+      </div>
+
+      <div class="status-row">
+        <span class="status-name">Graduation status</span>
+        <span class="status-value">{{ graduationStatus() }}</span>
+      </div>
+
+      <button class="register-btn" (click)="registerForClass()">
+        <span>Register for a Class</span>
+        <span class="plus">+3 credits</span>
+      </button>
+    </aside>
+
+    <!-- catalog -->
+    <main>
+      <div class="catalog-head">
+        <h2>Course Catalog</h2>
+      </div>
+
+      @if (courseResource.isLoading()) {
+        <div class="state-panel">
+          <div class="spin-mark"></div>
+          Fetching courses from the server...
+        </div>
+      } @else if (courseResource.error()) {
+        <div class="state-panel error">
+          Could not load courses. Make sure your .NET API is running.
+        </div>
+      } @else {
+        <div class="grid">
+          @for (course of courseResource.value()!; track course.id) {
+            <tms-course-card
+              class="grid-item"
+              [course]="course"
+              (enrollClicked)="handleEnroll($event)" />
+          } @empty {
+            <p class="state-panel">No courses are available this term.</p>
+          }
+        </div>
+      }
+
+      @if (selectedCourse(); as picked) {
+        <p class="selection-hint" role="status">
+          Last enrollment request: <strong>{{ picked.title }}</strong> ({{ picked.code }})
+        </p>
+      }
+    </main>
+
+  </div>
+</div>

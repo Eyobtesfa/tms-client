@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl: '/apo/v1'
+    apiUrl: '/api/v1'
 };

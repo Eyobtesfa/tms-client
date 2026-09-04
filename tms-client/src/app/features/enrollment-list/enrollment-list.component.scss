@@ -1,40 +1,76 @@
-table {
-  width: 100%;
+/* enrollment-list.component.css
+   mat-table / mat-paginator render their internals through Angular Material's
+   own components, so plain scoped selectors can't reach them — ::ng-deep
+   (still supported, just soft-deprecated) is used, scoped under :host so it
+   only affects this component's table, not every mat-table in the app. */
+
+:host {
+  display: block;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+}
+
+h2 {
+  font-size: 1.375rem;
+  margin-bottom: var(--space-4);
+}
+
+.error {
+  display: block;
+  margin-bottom: var(--space-4);
 }
 
 .status-badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-
-  &.approved {
-    background: #065f46;
-    color: #a7f3d0;
-  }
-
-  &.pending {
-    background: #78350f;
-    color: #fde68a;
-  }
-
-  &.rejected {
-    background: #7f1d1d;
-    color: #fca5a5;
-  }
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
 }
+.status-badge.pending   { background: var(--color-warning-bg); color: var(--color-warning); }
+.status-badge.approved  { background: var(--color-success-bg); color: var(--color-success); }
+.status-badge.rejected  { background: var(--color-danger-bg);  color: var(--color-danger); }
+.status-badge.completed { background: var(--color-primary-light); color: var(--color-primary); }
 
-button {
-  padding: 0.4rem 1rem;
+:host ::ng-deep .mat-mdc-table {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: none !important;
+}
+:host ::ng-deep .mat-mdc-header-row { background: var(--color-bg); }
+:host ::ng-deep .mat-mdc-header-cell {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+:host ::ng-deep .mat-mdc-cell {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+:host ::ng-deep .mat-mdc-row:hover { background: var(--color-primary-light); }
+:host ::ng-deep .mat-mdc-row:last-child .mat-mdc-cell { border-bottom: none; }
+
+:host ::ng-deep .mat-mdc-cell button {
+  background: var(--color-primary);
+  color: #fff;
   border: none;
-  border-radius: 6px;
-  background: #4f46e5;
-  color: white;
-  cursor: pointer;
-  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+:host ::ng-deep .mat-mdc-cell button:hover { background: var(--color-primary-dark); }
 
-  &:hover {
-    background: #4338ca;
-  }
+:host ::ng-deep .mat-mdc-paginator {
+  background: transparent;
+  margin-top: var(--space-3);
 }

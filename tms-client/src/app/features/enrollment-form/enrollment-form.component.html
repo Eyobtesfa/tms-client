@@ -1,47 +1,75 @@
-<h2>Course Enrollment</h2>
-@if (submitted()){
-    <div class="success">
-        Enrollment submitted. Check the console for the payload.
-     </div>   
-}@else{
-    <form [formGroup]="form" (ngSubmit)="submit()">
+<div class="id-card">
+
+  <p class="id-card-eyebrow">Enrollment request</p>
+
+  <div class="catalog-head">
+    <h2>Course Enrollment</h2>
+  </div>
+
+  @if (submitted()) {
+    <div class="state-panel success">
+      Enrollment submitted. Check the console for the payload.
+    </div>
+  } @else {
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+
+      <div class="field">
         <label for="studentId">Student Id</label>
         <input
-        id="studentId"
-        formControlName="studentId"
-        placeholder="e.g. STU-1234"
+          id="studentId"
+          formControlName="studentId"
+          placeholder="e.g. STU-1234"
         />
         @if (form.controls.studentId.touched && form.controls.studentId.invalid) {
-<span class="error">Enter a valid Student ID (format: STU-0000)</span>
-}
-    <label for="courseId">Course ID</label>
-<input
-id="courseId"
-formControlName="courseId"
-placeholder="e.g. 1 (TMS course primary key)"
-/>
-@if (form.controls.courseId.touched && form.controls.courseId.invalid)
-{
-<span class="error">Course ID is required</span>
-}
-<label for="term">Term</label>
-<input id="term" formControlName="term" />
-<label for="notes">Notes (optional)</label>
-<textarea id="notes" formControlName="notes"></textarea>
-<h3>Backup Courses</h3>
+          <span class="error">Enter a valid Student ID (format: STU-0000)</span>
+        }
+      </div>
 
-@for (backup of backups.controls; track $index) {
-<div class="backup-row">
-    <input
-[formControl]="backup"
-[placeholder]="'Backup course ' + ($index + 1)"
-/>
-<button type="button" (click)="removeBackup($index)">Remove</button>
-</div>
+      <div class="field">
+        <label for="courseId">Course ID</label>
+        <input
+          id="courseId"
+          formControlName="courseId"
+          placeholder="e.g. 1 (TMS course primary key)"
+        />
+        @if (form.controls.courseId.touched && form.controls.courseId.invalid) {
+          <span class="error">Course ID is required</span>
+        }
+      </div>
 
-}
-<button type="button" (click)="addBackup()">Add Backup Course</button>
-<hr />
-<button type="submit" [disabled]="form.invalid">Confirm Enrollment</button>
+      <div class="field">
+        <label for="term">Term</label>
+        <input id="term" formControlName="term" />
+      </div>
+
+      <div class="field">
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" formControlName="notes"></textarea>
+      </div>
+
+      <h3 class="subhead">Backup Courses</h3>
+
+      <div class="backups">
+        @for (backup of backups.controls; track $index) {
+          <div class="backup-row">
+            <input
+              [formControl]="backup"
+              [placeholder]="'Backup course ' + ($index + 1)"
+            />
+            <button type="button" class="btn-remove" (click)="removeBackup($index)">Remove</button>
+          </div>
+        }
+      </div>
+
+      <button type="button" class="btn-outline" (click)="addBackup()">Add Backup Course</button>
+
+      <hr />
+
+      <button type="submit" class="register-btn" [disabled]="form.invalid">
+        <span>Confirm Enrollment</span>
+      </button>
+
     </form>
-}
+  }
+
+</div>

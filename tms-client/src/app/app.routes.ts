@@ -21,7 +21,7 @@ path: 'enroll',
 loadComponent: () => import('./features/enrollment-form/enrollment-form.component')
 .then(m => m.EnrollmentFormComponent)
 },{
-    path: 'dashboard',
+    path: 'instructor-dashboard',
     loadComponent: () => 
       import('./features/instructor-dashboard/instructor-dashboard.component')
         .then(m => m.InstructorDashboardComponent)
